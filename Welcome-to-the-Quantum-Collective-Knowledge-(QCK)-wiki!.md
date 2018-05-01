@@ -1,0 +1,1 @@
+QCK is a collaboration between [dividiti](http://dividiti.com) and [River Lane Research](http://riverlane.io) to benchmark existing quantum software and hardware to pinpoint the state-of-the-art and forecast future developments.
