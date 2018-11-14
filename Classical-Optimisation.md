@@ -38,19 +38,12 @@ Gradient-based methods make use of the derivative (or gradient) of the function 
 
 This method is illustrated in figure 7. The starting point is the white cross on the left hand side, labelled “0”. The arrow shows the direction of steepest descent. In figure 8, the energy as a function of distance along this direction is shown, with the cross showing the point that was chosen to be the new location. Clearly the true minimum along this direction was not found; however, only a handful of function evaluations were required to find the point and it is considered sufficiently good. The new point is labelled “1” in figure 7. The full optimisation from this starting point is shown in figure 9, and we can see that it reaches the global minimum after five iterations. However, in figure 10, we show the same process from a different starting point and can see that this time the method converges to one of the local minima.
 
-<p align="center">
-<img src=https://image.ibb.co/fEkLAL/graddescdirl.png width=500>
-</p>
+<img src=https://image.ibb.co/fEkLAL/graddescdirl.png width=2000> | <img src=https://image.ibb.co/gjrtVL/gdls.png width=2000>
+---|---
+Figure 7. An illustration of the first stage of a gradient descent optimisation. The cross labelled “0” is the starting location of the method, with the arrow indicating the direction of steepest descent. The point labelled “1” is the position along this direction that is chosen to be the starting point of the next algorithm iteration. | Figure 8. The energy as a function of distance along the direction of steepest descent indicated in figure 7. The cross indicates the distance along this direction of the position of the next point. This is the point labelled “1” in figure 7.
 
-Figure 7. An illustration of the first stage of a gradient descent optimisation. The cross labelled “0” is the starting location of the method, with the arrow indicating the direction of steepest descent. The point labelled “1” is the position along this direction that is chosen to be the starting point of the next algorithm iteration.
 
-<p align="center">
-<img src=https://image.ibb.co/gjrtVL/gdls.png width=500>
-</p>
-
-Figure 8. The energy as a function of distance along the direction of steepest descent indicated in figure 7. The cross indicates the distance along this direction of the position of the next point. This is the point labelled “1” in figure 7.
-
-<img src=https://image.ibb.co/b8Tkc0/graddescl.png width=2000> | <img src=https://image.ibb.co/eDsYVL/graddescfl.png width=2000>
+<img src=https://image.ibb.co/b8Tkc0/graddescl.png width=1000> | <img src=https://image.ibb.co/eDsYVL/graddescfl.png width=1000>
 ---|---
 Figure 9. A full optimisation using gradient descent which reaches the global minimum. The points are numbered sequentially with the dotted lines indicating the directions of steepest descent from each point. | Figure 10. A full optimisation using gradient descent which reaches one of the local minima. The points are numbered sequentially with the dotted lines indicating the directions of steepest descent from each point.
 
