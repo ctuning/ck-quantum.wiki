@@ -38,19 +38,19 @@ Gradient-based methods make use of the derivative (or gradient) of the function 
 
 This method is illustrated in figure 7. The starting point is the white cross on the left hand side, labelled “0”. The arrow shows the direction of steepest descent. In figure 8, the energy as a function of distance along this direction is shown, with the cross showing the point that was chosen to be the new location. Clearly the true minimum along this direction was not found; however, only a handful of function evaluations were required to find the point and it is considered sufficiently good. The new point is labelled “1” in figure 7. The full optimisation from this starting point is shown in figure 9, and we can see that it reaches the global minimum after five iterations. However, in figure 10, we show the same process from a different starting point and can see that this time the method converges to one of the local minima.
 
-<img src=https://image.ibb.co/fEkLAL/graddescdirl.png width=2000> | <img src=https://image.ibb.co/gjrtVL/gdls.png width=2000>
+<img src=https://image.ibb.co/feAwjf/graddescdirl2.png width=4000> | <img src=https://image.ibb.co/eD0bH0/gdls2.png width=4000>
 ---|---
 Figure 7. An illustration of the first stage of a gradient descent optimisation. The cross labelled “0” is the starting location of the method, with the arrow indicating the direction of steepest descent. The point labelled “1” is the position along this direction that is chosen to be the starting point of the next algorithm iteration. | Figure 8. The energy as a function of distance along the direction of steepest descent indicated in figure 7. The cross indicates the distance along this direction of the position of the next point. This is the point labelled “1” in figure 7.
 
 
-<img src=https://image.ibb.co/b8Tkc0/graddescl.png width=1000> | <img src=https://image.ibb.co/eDsYVL/graddescfl.png width=1000>
+<img src=https://image.ibb.co/f7tkAL/graddescl2.png width=2000> | <img src=https://image.ibb.co/imWSPf/graddescfl2.png width=2000>
 ---|---
 Figure 9. A full optimisation using gradient descent which reaches the global minimum. The points are numbered sequentially with the dotted lines indicating the directions of steepest descent from each point. | Figure 10. A full optimisation using gradient descent which reaches one of the local minima. The points are numbered sequentially with the dotted lines indicating the directions of steepest descent from each point.
 
 It is typically not best to move directly along the direction of steepest descent and so methods typically adapt the gradient in some way. Examples include:
-the conjugate gradient method;
-Newton methods, which make use of the Hessian (the matrix of second derivatives);
-quasi-Newton methods, such as the Broyden-Fletcher-Goldfarb-Shanno (BFGS) algorithm, which calculate an approximation to the Hessian.
+* the conjugate gradient method;
+* Newton methods, which make use of the Hessian (the matrix of second derivatives);
+* quasi-Newton methods, such as the Broyden-Fletcher-Goldfarb-Shanno (BFGS) algorithm, which calculate an approximation to the Hessian.
 
 ## 2.4 Metaphor-based metaheuristics
 Particle Swarm Optimisation is an example of a metaphor-based metaheuristic. It was originally intended for simulating social behaviour, representing the movement of birds or fish, but was found to move across a parameter space in a useful manner. The particles search the space in a partly random manner and partly guided by the best locations found by the individual particles and by the swarm as a whole. The method can search large parameter spaces and is good at finding global minima, but there are no guarantees on its performance due to its heuristic nature. An example of how the particles move over our two-dimensional function is shown in figure 11.
@@ -71,9 +71,9 @@ Each time we prepare the state and measure its energy, the value returned is not
 
 # 4. Choosing an optimiser
 Summarising some of the discussion above, the main points to consider when choosing a classical optimiser are:
-How likely is the method to find the global minimum rather than a local minimum?
-How many function evaluations are required?
-How well does the method cope with errors in function evaluations?
+* How likely is the method to find the global minimum rather than a local minimum?
+* How many function evaluations are required?
+* How well does the method cope with errors in function evaluations?
 
 # 5. The optimiser within QCK
 The default optimiser is SciPy's implementation of the Nelder-Mead simplex method. It takes several parameters which can be varied to affect the performance of the optimisation (see https://docs.scipy.org/doc/scipy/reference/optimize.minimize-neldermead.html#optimize-minimize-neldermead).
