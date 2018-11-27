@@ -21,7 +21,7 @@ After doing this you should be able to develop new optimisers and evaluate how g
 
 As quantum computers grow to 100's of qubits, finding the true minimum in the high-dimensional search space of electron configurations becomes far harder. The best known anstaze today give high-dimensional non-convex spaces to optimise. This can trap an insufficiently robust optimiser in a local minimum, giving an incorrect answer. We hope by demanding very robust optimisers for the small systems we can solve today, we can trust the results for the larger systems we will be optimising tomorrow.
 
-The [Time-To-Solution(TTS) metric](https://nbviewer.jupyter.org/urls/dl.dropbox.com/s/d9iysrawnprjy2w/ck-quantum-hackathon-20180615.ipynb#Time-to-solution-metric) quantifies the reliability of the result against the number of (expensive) quantum calls used to calculate it. For TTS, lower is better.
+The [Time-To-Solution(TTS) metric](https://github.com/ctuning/ck-quantum/wiki/Comparing-performance) quantifies the reliability of the result against the number of (expensive) quantum calls used to calculate it. For TTS, lower is better.
 
 The exact formula is given in the link, but TTS is proportional to the number of quantum calls. TTS also penalises failures to converge to the true minimum, or for repeating your experiment too few times to determine reliability. Methods that achieve very low TTS scores may be suitable for use on molecules that it is not possible to simulate on today's classical computers, but a high TTS score indicates a clear need for improvement.
 
