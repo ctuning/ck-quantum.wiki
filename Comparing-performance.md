@@ -1,9 +1,9 @@
-OK so you have a your program running on a quantum computer, how do you know it is any good. 
+OK so you have a your program running on a quantum computer, how do you know it is any good? 
 
 Here are some of the key metrics to compare - take a look at the [results](http://cknowledge.org/dashboard/hackathon.20181006) from one of our hackathons to see how these look - you can play with the parameters in the dashboard tab.
 
 ### Number of repeats, R
-Let's assume that to find the ground state of a molecule (e.g. Helium). You've repeated the entire computation N
+Let's assume that to find the ground state of a molecule (e.g. Helium). You've repeated the entire computation R
 times. 
 
 ### Precision, delta, and success probability
