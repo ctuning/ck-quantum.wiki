@@ -1,6 +1,11 @@
 # 1. The role of the classical optimiser
 The aim of VQE is to find the electron configuration (henceforth referred to as the state) of a particular molecule which has the lowest energy. This will be the groundstate of the molecule. The state is described using certain parameters, known as the ansatz parameters. VQE is a hybrid quantum algorithm – a quantum computer is used for the parts of the problem which are difficult to simulate classically, and a classical computer is used for the rest. In our case, we use a quantum computer to prepare the state for particular values of the ansatz parameters and to measure the energy of the state. Given the results, the classical computer then chooses the next values of the parameters of the state for the quantum computer to prepare. We therefore require a classical optimiser, which guides the parameter values with the aim of finding the optimum value of some function (in our case, the minimum value of the energy). Use of the quantum computer is expensive, and so we would like to achieve this with as few evaluations of the energy as possible.
 
+The main points to consider when choosing a classical optimiser are:
+* How likely is the method to find the global minimum rather than a local minimum?
+* How many function evaluations are required?
+* How well does the method cope with errors in function evaluations?
+
 # 2. Methods of optimisation
 ## 2.1 Grid search
 Let us first consider a simple one-dimensional example, shown in figure 1. There is a single parameter, given by the x-axis, which ranges from 0 to 1. The energy as a function of this parameter is plotted. A simple way to find the minimum value of the energy is to calculate its value for a range of values of the parameter, as shown in figure 2. This is known as a grid search. We can then see that the black circle is the location of the minimum. However, we recall that we would like to make as few evaluations of the energy as possible, and so we might wonder if we could have found the minimum without sampling the parameter so finely everywhere, perhaps by using previous energy evaluations as a guide. On the other hand, taking too few measurements can lead to converging to the wrong location. For example, if we had only sampled parameter values less than approximately 0.4, we might have thought that the blue circle was the minimum. Such a point is known as a local minimum whilst the overall minimum value is known as the global minimum.
@@ -67,15 +72,10 @@ Particle Swarm Optimisation is just one example of a metaphor-based metaheuristi
 The discussion above is meant to provide a brief overview of some methods of optimisation, and is by no means an exhaustive list.
 
 # 3. Noisy measurements
-Each time we prepare the state and measure its energy, the value returned is not the true energy, and so we must make multiple measurements and take the mean. As the number of measurements increases, this mean more closely approximates the energy. Therefore, the number of measurements we make of a particular state controls the error in the expectation value of the energy. When designing the process of optimisation, we must bear the presence of errors in mind, as some methods can deal with errors better than others. It is also possible to adjust methods for the presence of errors. For example, Nelder-Mead can be adapted so that the number of samples increases (and hence error decreases) as the optimisation process progresses. Stochastic methods, such as Simultaneous Perturbation Stochastic Approximation (SPSA), can handle errors particularly well.
+Each time we prepare the state and measure its energy, the value returned is not the true energy, and so we must make multiple measurements and take the mean. As the number of measurements increases, this mean more closely approximates the energy. Therefore, the number of measurements we make of a particular state controls the error in the expectation value of the energy. When designing the process of optimisation, we must bear the presence of errors in mind, as some methods can deal with errors better than others. It is also possible to adjust methods for the presence of errors. For example, Nelder-Mead can be adapted so that the number of samples increases (and hence error decreases) as the optimisation process progresses.
 
-# 4. Choosing an optimiser
-Summarising some of the discussion above, the main points to consider when choosing a classical optimiser are:
-* How likely is the method to find the global minimum rather than a local minimum?
-* How many function evaluations are required?
-* How well does the method cope with errors in function evaluations?
 
-# 5. The optimiser within QCK
+# 4. The optimiser within QCK
 The default optimiser is SciPy's implementation of the Nelder-Mead simplex method. It takes several parameters which can be varied to affect the performance of the optimisation (see https://docs.scipy.org/doc/scipy/reference/optimize.minimize-neldermead.html#optimize-minimize-neldermead).
 
 The scipy.optimize.minimize routine also provides implementations of other optimisers (see https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html), including gradient-based ones, all of which take parameters which can be tuned to vary the performance of the methods. Increased flexibility can be obtained through writing separate implementations of the methods. 
