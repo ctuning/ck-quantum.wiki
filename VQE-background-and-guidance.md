@@ -13,9 +13,9 @@ CK-quantum offers a quick start to working on VQE systems. Within CK-quantum, yo
 In order to get started, follow the steps on both these pages:
 
 1. Follow the [instructions to install CK-Qiskit](https://github.com/ctuning/ck-qiskit). This provides the environment for running programs on the IBM quantum computer.
-2. Read through the instructions for the [CK VQE experiment](https://github.com/ctuning/ck-quantum). You should try and open the code for the optimiser and ansatze, run an experiment, and look at the TTS metric.
+2. Read through the instructions for the [CK VQE experiment](https://github.com/ctuning/ck-quantum). You should try and open the code for the optimiser and ansatze, run an experiment, and look at the time to solution (TTS) metric.
 
-After doing this you should be able to develop new optimisers and evaluate how good your solutions are in terms of the TTS metric.
+After doing this you should be able to develop new optimisers and evaluate how good your solutions are in terms of time to solution.
 
 # Key metrics
 
