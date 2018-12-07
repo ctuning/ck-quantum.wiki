@@ -6,7 +6,7 @@ In VQE, each time you run a circuit on the quantum computer you are finding out 
 
 When a quantum computer first starts up it is in the all zeros state. This is written as either |00...00> or simply |0>, and means if you measure any qubit you will get the result 0. This is like the start of your laptops RAM when you start up, all memory locations are set to off.
 
-The job of the ansataz circuit is to transform this state to the state that represents the ground state of the molecule. In order to do this, most ansatz circuits are parametrised and you will run the circuit many times with different parameters looking for the lowest energy. [LINK TO OPT]
+The job of the ansataz circuit is to transform this state to the state that represents the ground state of the molecule. In order to do this, most ansatz circuits are parametrised and you will run the circuit many times with different parameters looking for the lowest energy. Details on this part of VQE are available [here](https://github.com/ctuning/ck-quantum/wiki/Classical-Optimisation).
 
 The hardware efficient ansatz is common and illustrates some of the main features that you may want to include in your circuit. Of course, you can simply use hardware efficient or many other ansatz circuits provided by the CK framework if you are more interested in investigating new optimisation methods!
 
