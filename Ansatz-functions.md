@@ -47,7 +47,7 @@ In a molecular context this often appears as electron correlation. When one elec
 
 The hardware efficient ansatz, as written, uses CNOT gates rather than the true optimal entanglers for each architecture. By investigating the native 2 qubit gate for your chosen hardware provider the resource use of the circuit could be reduced.
 
-Other groups have suggested that rather than using the hardware entangler it might bes best to provide parametrized entangling gates, or to directly prepare states from your knowledge of the chemistry problem. A recent [review](https://arxiv.org/pdf/1808.10402.pdf#section*.37) gives detail on the space of ansatz circuits people have tried so far.
+Other groups have suggested that rather than using the hardware entangler it might be best to provide parametrized entangling gates, or to directly prepare states from your knowledge of the chemistry problem. A recent [review](https://arxiv.org/pdf/1808.10402.pdf#section*.37) gives detail on the space of ansatz circuits people have tried so far.
 
 ### footnotes
 
