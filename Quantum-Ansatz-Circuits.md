@@ -8,44 +8,51 @@ When a quantum computer first starts up, it is in the all zeros state. This is w
 
 The job of the ansatz circuit is to transform this state to the state that represents the ground state of the molecule. In order to do this, most ansatz circuits are parametric, and you will run the circuit many times with different parameters looking for the lowest energy. Details on this part of VQE are available [here](https://github.com/ctuning/ck-quantum/wiki/Classical-Optimisation).
 
-The hardware efficient ansatz is common and illustrates some of the main features that you may want to include in your circuit. Of course, you can simply use hardware efficient or many other ansatz circuits provided by the CK framework if you are more interested in investigating new optimisation methods!
+## Example ansatz circuits
 
-## The hardware efficient ansatz
+**TODO:** describe and visualise with Quirk a tiny circuit.
 
-The hardware efficient ansatz, used by Kandala et al for VQE in a recent [paper](https://arxiv.org/pdf/1704.05018.pdf) and introduced by [Farhi](https://arxiv.org/abs/1411.4028), is a minimal general ansatz for Noisy Intermediate Scale Quantum (NISQ) computers. It alternates rotations and entangling gates as shown here for a 2-qubit problem:
+If you are more interested in investigating [classical optimisation methods](https://github.com/ctuning/ck-quantum/wiki/Classical-Optimisation), you can simply try several ansatz circuits provided by the CK framework. Or read on if you dare to learn about the hardware efficient ansatz!
+
+## Research proposal: investigate the hardware efficient ansatz
+
+The hardware efficient ansatz is composed of rotations and entangling gates. It is so called because both the rotations and the entangling gates can efficiently run on Noisy Intermediate Scale Quantum (NISQ) computers.
+
+The hardware efficient ansatz, used by Kandala et al for VQE in a recent [paper](https://arxiv.org/pdf/1704.05018.pdf) and introduced by [Farhi](https://arxiv.org/abs/1411.4028), is a minimal general ansatz. It alternates rotations and entangling gates as shown here for a 2-qubit problem:
 
 ![A depth 2, 2 qubit hw efficient ansatz circuit with all parameters described as theta of i, acting on the zero state.](https://i.imgur.com/5o2Ogus.png)
 
-This circuit takes |0> to |P(thetas)> where thetas is the list of parameters on the gates in square boxes. |P(thetas)> will be our best guess for the lowest energy state of the molecule.
+This circuit takes |0> to |P(thetas)> where thetas is the list of parameters on the gates in square boxes (rotation gates). |P(thetas)> will be our best guess for the lowest energy state of the molecule. The circled plus with a dot above is a [Controlled-NOT gate](https://en.wikipedia.org/wiki/Controlled_NOT_gate) (CNOT).
 
-The square boxes are rotation gates, and the circled plus with a dot above is a Controlled-NOT gate. The circuit consists of a repeating section of 3 rotations on each qubit followed by a entangling gate, the CNOT. Given sufficient levels of depth this circuit can construct arbitrary states, but the number of parameters it takes grows quickly.
+The circuit consists of a repeating section of 2-3 rotations on each qubit followed by an entangling gate, the CNOT. Given sufficient levels of depth this circuit can construct arbitrary states, but the number of parameters it takes grows quickly. Read on to learn more about the rotation and entangling gates!
 
-This circuit is hardware efficient as both the rotations and the entangling gate can be efficiently run on NISQ computers. Single qubit rotations are either easy or truly vital for constructing states, and so can be ignored. 2 qubit or higher gates like the CNOT's in this example are hard in general, but the entangling gate can be replaced with any other many qubit gate. For the IBM experiments on real hardware the "drift Hamiltonian", the ambient interactions of qubits when no gate was actively applied, was used as a entangler. This is easy to achieve as you just turn on the qubit interactions and wait.
+**TODO: Link to the IBM experiments. Explain "drift Hamiltonian"?** For the IBM experiments on real hardware the "drift Hamiltonian", the ambient interactions of qubits when no gate was actively applied, was used as an entangler. This is easy to achieve as you just turn on the qubit interactions and wait.
 
-## Rotation gates
+### Rotation gates
 
-The first part of the HW ansatz are the rotation gates on each qubit. The state of a single qubit, unentangled with any other, correspond to points on the Bloch sphere:
+The first part of the HW ansatz is a sequence of rotation gates on each qubit. The state of a single qubit, not entangled with any other, corresponds to a point on the Bloch sphere:
 
 ![Bloch sphere for a qubit: drawn by Glosser.ca under CC BY-SA 3.0](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Bloch_Sphere.svg/200px-Bloch_Sphere.svg.png)
 
-For a physical system like a electron in a magnetic field the directions on the Bloch sphere are physically meaningful: they correspond to the direction of the spin. For qubits in general we do not know the physical architecture of the computer and so we assign |0> and |1> and the Z direction to the basis we measure in. The Rx, Ry, and Rz gates acting on a qubit will rotate the qubit's state by the given angles around the Bloch sphere.
+**TODO: Clarify.** Single qubit rotations are either easy or truly vital for constructing states, and so can be ignored.
+
+For a physical system like a electron in a magnetic field, the directions on the Bloch sphere are physically meaningful: they correspond to the direction of the spin. For qubits in general we do not know the physical architecture of the computer, and so we assign |0> and |1> and the Z direction to the basis we measure in. The Rx, Ry, and Rz gates acting on a qubit will rotate the qubit's state by the given angles around the Bloch sphere. 
 
 The system starts in |0>, so a rotation about Rz will have no effect. This is why the first set of Rz gates is absent from the HW ansatz shown above.
 
-Rotation gates are required for moving in state space, but cannot generate superposition of states by themselves as each qubit is separate. For this, we need a entangling gate.
+Rotation gates are required for moving in state space, but cannot generate superposition of states by themselves as each qubit is separate. For this, we need an entangling gate.
 
-## The entangling gate
+### The entangling gate
 
-A simple state that is not separable in the computational basis is the bell state <img alt="$\ket{00}  + \ket{11}$" src="https://i.ibb.co/zSSYDHx/39b7b2ff6ad7c013ef9ef98000a1c0db.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/><sup>[1](#norm_foot)</sup>.
+A simple state that is not separable in the computational basis is the [Bell state](https://en.wikipedia.org/wiki/Bell_state) <img alt="$\ket{00}  + \ket{11}$" src="https://i.ibb.co/zSSYDHx/39b7b2ff6ad7c013ef9ef98000a1c0db.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/><sup>[1](#norm_foot)</sup>.
 
-
-In order to generate this state from <img alt="$\ket{00}$" src="https://i.ibb.co/DwPpz65/ddd378d80484724931c9b718c5ec8bd1.png" align="middle" width="27.397425000000002pt" height="24.65759999999998pt"/> we first apply a Hadamard gate on the first to get the state <img alt="$\ket{00}  + \ket{01}$" src="https://i.ibb.co/Wk0jgwX/0b3971d6524efeec1b76db7c033c8b01.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/>. Then applying a CNOT gate controlled by the first qubit on the second will generate <img alt="$\ket{00} + \ket{11}$" src="https://i.ibb.co/zSSYDHx/39b7b2ff6ad7c013ef9ef98000a1c0db.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/> as desired. But without the 2 qubit gate there is no way to produce states that have this mutual information - the state of the second qubit has become linked to the state of the first.
+In order to generate this state from <img alt="$\ket{00}$" src="https://i.ibb.co/DwPpz65/ddd378d80484724931c9b718c5ec8bd1.png" align="middle" width="27.397425000000002pt" height="24.65759999999998pt"/> we first apply a [Hadamard gate](https://en.wikipedia.org/wiki/Quantum_logic_gate#Hadamard_(H)_gate) on the first qubit to get the state <img alt="$\ket{00}  + \ket{01}$" src="https://i.ibb.co/Wk0jgwX/0b3971d6524efeec1b76db7c033c8b01.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/>. Then applying a CNOT gate controlled by the first qubit on the second qubit will generate <img alt="$\ket{00} + \ket{11}$" src="https://i.ibb.co/zSSYDHx/39b7b2ff6ad7c013ef9ef98000a1c0db.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/> as desired. But without the 2 qubit gate there is no way to produce states that have this mutual information - the state of the second qubit has become linked to the state of the first.
 
 In a molecular context this often appears as electron correlation. When one electron is in a particular location other electrons will tend to be repelled and so the positions of the electrons become correlated just like the bell state. The ability to create correlated states means that VQE solutions are equivalent in quality to full configuration interaction (FCI) solutions from existing quantum chemistry packages but with far lower resource requirements.
 
-# Avenues for improvements
+### Avenues for improvements
 
-The hardware efficient ansatz, as written, uses CNOT gates rather than the true optimal entanglers for each architecture. By investigating the native 2 qubit gate for your chosen hardware provider the resource use of the circuit could be reduced.
+The hardware efficient ansatz, as written, uses CNOT gates. In fact, you can replace the CNOT gate with any other many-qubit entangling gate. By using many-qubit gates optimally supported by your chosen hardware provider, the resource usage of the circuit could be reduced. **TODO: Do we know which entanglers can be tried on IBM hardware? Rigetti hardware?**
 
 Other groups have suggested that rather than using the hardware entangler it might be best to provide parametrized entangling gates, or to directly prepare states from your knowledge of the chemistry problem. A recent [review](https://arxiv.org/pdf/1808.10402.pdf#section*.37) gives detail on the space of ansatz circuits people have tried so far.
 
