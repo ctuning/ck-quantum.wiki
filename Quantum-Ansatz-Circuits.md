@@ -10,7 +10,9 @@ The job of the ansatz circuit is to transform this state to the state that repre
 
 ## Example ansatz circuits
 
-**TODO:** describe and visualise with Quirk a tiny circuit.
+The simplest ansatz circuit for Hydrogen is known as `tiny1`. Within CK you can look at any of the provided ansatz circuits by following the instructions on the [home page](https://github.com/ctuning/ck-quantum) under 'Visualize the ansatz circuit'.
+
+For atomic Hydrogen is has been shown that for any bond length the ground state energy is purely a superposition of the <img alt="$\ket{00}  + \ket{11}$" src="https://i.ibb.co/zSSYDHx/39b7b2ff6ad7c013ef9ef98000a1c0db.png" align="middle" width="74.88591000000001pt" height="24.65759999999998pt"/><sup>[1](#norm_foot)</sup> basis set elements. The `tiny1` ansatz controls the relative amount of each basis set element with its single parameter. Using Quirk, we can visualize the final state as a function of the parameter [here](https://algassert.com/quirk#circuit={%22cols%22:[[%22X%22,%22X%22],[%22X^-%C2%BD%22,%22Y^%C2%BD%22],[%22%E2%80%A2%22,%22X%22],[1,%22Z^t%22],[%22%E2%80%A2%22,%22X%22],[%22X^%C2%BD%22,%22Y^-%C2%BD%22]]}).
 
 If you are more interested in investigating [classical optimisation methods](https://github.com/ctuning/ck-quantum/wiki/Classical-Optimisation), you can simply try several ansatz circuits provided by the CK framework. Or read on if you dare to learn about the hardware efficient ansatz!
 
