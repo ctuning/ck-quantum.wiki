@@ -28,15 +28,13 @@ This circuit takes `|0>` to `|P(thetas)>` where `thetas` is the list of paramete
 
 The circuit consists of a repeating section of 2-3 rotations on each qubit followed by an entangling gate, the CNOT. Given sufficient levels of depth, this circuit can construct arbitrary states, but the number of parameters it takes grows quickly. Read on to learn more about the rotation and entangling gates!
 
-**TODO: Link to the IBM experiments. Explain "drift Hamiltonian"?** For the IBM experiments on real hardware the "drift Hamiltonian", the ambient interactions of qubits when no gate was actively applied, was used as an entangler. For a superconducting quantum computer, the strength of qubit interactions can be set as part of applying a gate. For the "drift Hamiltonian" gate, the interactions are turned on between all qubits and an external field is applied. This causes all qubits to interact in a semi-controllable manner.
+For the IBM experiments on real hardware the "drift Hamiltonian", the ambient interactions of qubits when no gate was actively applied, was used as an entangler. For a superconducting quantum computer, the strength of qubit interactions can be set as part of applying a gate. For the "drift Hamiltonian" gate, the interactions are turned on between all qubits and an external field is applied. This causes all qubits to interact in a semi-controllable manner.
 
 ### Rotation gates
 
 The first part of the HW ansatz is a sequence of rotation gates on each qubit. The state of a single qubit, not entangled with any other, corresponds to a point on the Bloch sphere:
 
 ![Bloch sphere for a qubit: drawn by Glosser.ca under CC BY-SA 3.0](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Bloch_Sphere.svg/200px-Bloch_Sphere.svg.png)
-
-**TODO: Clarify.** Single qubit rotations are either easy or truly vital for constructing states, and so can be ignored.
 
 For a physical system like an electron in a magnetic field, the directions on the Bloch sphere are physically meaningful: they correspond to the direction of the spin. For qubits, in general, we do not know the physical architecture of the computer, and so we assign |0> and |1> and the Z direction to the basis we measure in. The Rx, Ry, and Rz gates acting on a qubit will rotate the qubit's state by the given angles around the Bloch sphere. 
 
